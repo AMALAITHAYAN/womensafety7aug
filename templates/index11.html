@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demographic Data for Kuniyamuthur</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #343a40;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        th {
+            background-color: #007bff;
+            color: #ffffff;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e9ecef;
+        }
+        td {
+            font-size: 1rem;
+            font-weight: normal;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.1rem;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            th {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                white-space: nowrap;
+            }
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 50%;
+                padding-left: 10px;
+                font-weight: bold;
+                color: #007bff;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Demographic Data for Kuniyamuthur (2023 Census)</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total Population</td>
+                    <td class="highlight">95,924</td>
+                </tr>
+                <tr>
+                    <td>Total Males</td>
+                    <td class="highlight">47,964</td>
+                </tr>
+                <tr>
+                    <td>Total Females</td>
+                    <td class="highlight">47,960</td>
+                </tr>
+                <tr>
+                    <td>Sex-Ratio (Females/Males)</td>
+                    <td class="highlight">1,001</td>
+                </tr>
+                <tr>
+                    <td>Under Age Six Population</td>
+                    <td class="highlight">10,119</td>
+                </tr>
+                <tr>
+                    <td>Males Under Age Six</td>
+                    <td class="highlight">5,158</td>
+                </tr>
+                <tr>
+                    <td>Females Under Age Six</td>
+                    <td class="highlight">4,961</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            Data sourced from the 2023 Census of India.
+        </div>
+    </div>
+</body>
+</html>

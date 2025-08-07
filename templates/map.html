@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Map and Analysis</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 1.5s ease;
+            margin-bottom: 20px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0px 5px 25px rgba(0, 0, 0, 0.15);
+            margin-top: 20px;
+        }
+
+        h2, h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0px 5px 15px rgba(52, 152, 219, 0.4);
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            box-shadow: 0px 8px 20px rgba(52, 152, 219, 0.6);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .analysis-container {
+            display: none; /* Initially hide the analysis section */
+        }
+
+        canvas {
+            max-width: 800px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Get Safety Route</h2>
+        <form onsubmit="showMap(event)">
+            <input type="text" id="current-location" placeholder="Enter your current location" required>
+            <input type="text" id="destination" placeholder="Enter your destination" required>
+            <button type="submit">Get Route</button>
+        </form>
+        <div id="map">
+            <!-- Placeholder for map image -->
+        </div>
+        <button id="goButton" onclick="location.href='go.html'">Go</button>
+        <button id="analysisButton">Analysis</button>
+    </div>
+
+    <div class="container analysis-container" id="analysisContainer">
+        <h1>Sexual Harassment Rates by District</h1>
+        <canvas id="waveGraph"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function showMap(event) {
+            event.preventDefault();
+            var currentLocation = document.getElementById("current-location").value;
+            var destination = document.getElementById("destination").value;
+
+            if (currentLocation && destination) {
+                // Example: Display a static map image based on the input
+                document.getElementById('map').innerHTML = '<img src="WhatsApp Image 2024-08-19 at 07.30.41.jpeg" alt="Safety Map">';
+            }
+        }
+
+        document.getElementById('analysisButton').addEventListener('click', function() {
+            document.getElementById('analysisContainer').style.display = 'block';
+            loadChart(); // Load the chart when the button is clicked
+        });
+
+        function loadChart() {
+            const ctx = document.getElementById('waveGraph').getContext('2d');
+            const waveGraph = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Kuniyamuthur', 'RSPuram', 'Saibaba Colony', 'Gandhipuram', 'Singanallur', 'Ukkadam'],
+                    datasets: [{
+                        label: 'Sexual Harassment Cases',
+                        data: [50, 75, 90, 60, 85, 70],
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'District'
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Cases'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

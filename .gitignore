@@ -1,0 +1,8 @@
+.DS_Store
+SOS.textClipping
+__pycache__/
+*.pyc
+*.keras
+venv/
+gender_detection_env/
+

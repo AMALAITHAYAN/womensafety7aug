@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS Button</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #edf0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: radial-gradient(circle, #ffafbd, #ffc3a0);
+            overflow: hidden;
+        }
+
+        .sos-container {
+            text-align: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            font-size: 26px;
+            color: #e74c3c;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .sos-button {
+            width: 120px;
+            height: 120px;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 24px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0px 10px 20px rgba(231, 76, 60, 0.5);
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        .sos-button:hover {
+            background-color: #c0392b;
+            box-shadow: 0px 15px 30px rgba(192, 57, 43, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .safety-map-button {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0px 5px 15px rgba(52, 152, 219, 0.4);
+            transition: 0.3s ease;
+            display: block; /* Ensures the button is on a new line */
+            margin: 10px auto; /* Center button and provide margin */
+        }
+
+        .safety-map-button:hover {
+            background: linear-gradient(145deg, #2980b9, #3498db);
+            box-shadow: 0px 8px 20px rgba(52, 152, 219, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .timer-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            z-index: 2;
+        }
+
+        .timer-container.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .timer {
+            font-size: 120px;
+            color: #e74c3c;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 22px;
+            }
+
+            .sos-button {
+                width: 100px;
+                height: 100px;
+                font-size: 20px;
+            }
+
+            .safety-map-button {
+                font-size: 18px;
+            }
+
+            .timer {
+                font-size: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h2 {
+                font-size: 20px;
+            }
+
+            .sos-button {
+                width: 90px;
+                height: 90px;
+                font-size: 18px;
+            }
+
+            .safety-map-button {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+
+            .timer {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sos-container" id="sosContainer">
+        <h2>Emergency SOS</h2>
+        <button class="sos-button" id="sosButton">SOS</button>
+        <button class="safety-map-button" onclick="location.href='map.html'">Safety Map</button>
+    </div>
+
+    <!-- Timer Container -->
+    <div class="timer-container" id="timerContainer">
+        <div class="timer" id="timer">3</div>
+    </div>
+
+    <!-- Your beep sound -->
+    <audio id="beep-sound" src="beep.mp3" preload="auto"></audio>
+
+    <script>
+        document.getElementById('sosButton').addEventListener('click', function() {
+            const sosContainer = document.getElementById('sosContainer');
+            const timerContainer = document.getElementById('timerContainer');
+            const timerElement = document.getElementById('timer');
+            const beepSound = document.getElementById('beep-sound');
+            let countdown = 3;
+
+            // Hide SOS elements and show timer
+            sosContainer.style.display = 'none';
+            timerContainer.classList.add('show');
+
+            // Start countdown
+            const timer = setInterval(function() {
+                timerElement.textContent = countdown;
+                beepSound.currentTime = 0; // Reset sound to start
+                beepSound.play().catch(error => console.error('Audio playback error:', error));
+
+                if (countdown === 0) {
+                    clearInterval(timer);
+                    window.location.href = 'police.html';
+                }
+
+                countdown--;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

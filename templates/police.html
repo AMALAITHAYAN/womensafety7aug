@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Alert</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            border: 2px solid #d9534f;
+            border-radius: 15px;
+            background-color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 3s infinite;
+            pointer-events: none;
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        h1 {
+            color: #d9534f;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        li {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #f8d7da;
+            color: #721c24;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: calc(0.5s + var(--delay) * 0.2s);
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        li:hover {
+            background-color: #f5c6cb;
+            transform: translateY(-2px);
+        }
+        button {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #c9302c;
+            transform: scale(1.05);
+        }
+        button:active {
+            background-color: #a94442;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transform: scale(0.98);
+        }
+        .alert-sent {
+            display: none;
+            color: green;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Emergency Alert Sent!</h1>
+        <p>Your alert has been successfully sent to:</p>
+        <ul>
+            <li style="--delay: 1;">Police</li>
+            <li style="--delay: 2;">Emergency Contacts</li>
+            <li style="--delay: 3;">People Nearby</li>
+        </ul>
+        <button onclick="sendAlert()">Send Another Alert</button>
+        <div class="alert-sent" id="alert-sent">Alert sent successfully!</div>
+    </div>
+
+    <script>
+        function sendAlert() {
+            const alertSentDiv = document.getElementById('alert-sent');
+            alertSentDiv.style.display = 'block';
+            setTimeout(() => {
+                alert("Emergency alert has been sent to Police, Emergency Contacts, and People Nearby.");
+                alertSentDiv.style.display = 'none';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
